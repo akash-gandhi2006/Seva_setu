@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SevaSetu — NGO Platform</title>
+  <meta name="description"
+    content="SevaSetu digitizes paper field reports using AI, maps community needs, and matches volunteers to where they're needed most." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════════════════
+       AUTH OVERLAY (shown when logged out)
+  ═══════════════════════════════════════════════ -->
+  <div id="auth-overlay" class="auth-overlay">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-icon">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <path d="M18 3L33 30H3L18 3Z" fill="url(#grad1)" opacity="0.9" />
+            <path d="M18 10L28 28H8L18 10Z" fill="url(#grad2)" />
+            <defs>
+              <linearGradient id="grad1" x1="3" y1="3" x2="33" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f59e0b" />
+                <stop offset="1" stop-color="#ef4444" />
+              </linearGradient>
+              <linearGradient id="grad2" x1="8" y1="10" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fbbf24" stop-opacity="0.6" />
+                <stop offset="1" stop-color="#f97316" stop-opacity="0.2" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-name">SevaSetu</h1>
+          <p class="brand-tagline">सेवा सेतु — Bridge of Service</p>
+        </div>
+      </div>
+
+      <!-- Role Selector -->
+      <div class="role-selector" id="role-selector">
+        <p class="role-title">I am a...</p>
+        <div class="role-cards">
+          <button class="role-card active" id="role-worker" onclick="selectRole('worker')">
+            <span class="role-icon">🏗️</span>
+            <span class="role-label">Field Worker</span>
+            <span class="role-desc">Submit & manage reports</span>
+          </button>
+          <button class="role-card" id="role-ngo" onclick="selectRole('ngo')">
+            <span class="role-icon">🏢</span>
+            <span class="role-label">NGO / Org</span>
+            <span class="role-desc">Coordinate operations</span>
+          </button>
+          <button class="role-card" id="role-volunteer" onclick="selectRole('volunteer')">
+            <span class="role-icon">🤝</span>
+            <span class="role-label">Volunteer</span>
+            <span class="role-desc">Offer skills & help</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Auth Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">Sign In</button>
+        <button class="auth-tab" id="tab-register" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- LOGIN -->
+      <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+        <div class="field-group">
+          <label class="field-label">Email</label>
+          <input id="login-email" type="email" class="field-input" placeholder="you@example.com" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Password</label>
+          <div class="input-wrap">
+            <input id="login-password" type="password" class="field-input" placeholder="••••••••" required />
+            <button type="button" class="eye-btn" onclick="togglePassword('login-password',this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="login-error" class="auth-error hidden"></div>
+        <button type="submit" class="btn-primary btn-full" id="login-btn">
+          <span class="btn-text">Sign In</span>
+          <span class="btn-loader hidden"></span>
+        </button>
+        <button type="button" class="btn-google" onclick="handleGoogleLogin()">
+          <svg width="18" height="18" viewBox="0 0 18 18">
+            <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" />
+            <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.909-2.259c-.806.54-1.836.86-3.047.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" />
+            <path fill="#FBBC05" d="M3.964 10.71c-.18-.54-.282-1.117-.282-1.71s.102-1.17.282-1.71V4.958H.957C.347 6.173 0 7.548 0 9s.348 2.827.957 4.042l3.007-2.332z" />
+            <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z" />
+          </svg>
+          Continue with Google
+        </button>
+      </form>
+
+      <!-- REGISTER -->
+      <form id="register-form" class="auth-form hidden" onsubmit="handleRegister(event)">
+        <div class="field-group">
+          <label class="field-label">Full Name</label>
+          <input id="reg-name" type="text" class="field-input" placeholder="Priya Sharma" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Email</label>
+          <input id="reg-email" type="email" class="field-input" placeholder="you@example.com" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Password</label>
+          <div class="input-wrap">
+            <input id="reg-password" type="password" class="field-input" placeholder="Min 6 characters" required />
+            <button type="button" class="eye-btn" onclick="togglePassword('reg-password',this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Volunteer-only fields -->
+        <div id="volunteer-fields" class="hidden">
+          <div class="field-group">
+            <label class="field-label">Phone (optional)</label>
+            <input id="reg-phone" type="tel" class="field-input" placeholder="+91-9876543210" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Your Location Label</label>
+            <input id="reg-location-label" type="text" class="field-input" placeholder="e.g. Jhansi, UP" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Skills (comma-separated)</label>
+            <input id="reg-skills" type="text" class="field-input" placeholder="First Aid, Nursing, Teaching" />
+          </div>
+          <div class="skills-hint">Common skills: First Aid, Nursing, Civil Engineering, Teaching, Carpentry, Hindi, English</div>
+        </div>
+
+        <div id="register-error" class="auth-error hidden"></div>
+        <button type="submit" class="btn-primary btn-full" id="register-btn">
+          <span class="btn-text">Create Account</span>
+          <span class="btn-loader hidden"></span>
+        </button>
+        <button type="button" class="btn-google" onclick="handleGoogleLogin()">
+          <svg width="18" height="18" viewBox="0 0 18 18">
+            <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" />
+            <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.909-2.259c-.806.54-1.836.86-3.047.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" />
+            <path fill="#FBBC05" d="M3.964 10.71c-.18-.54-.282-1.117-.282-1.71V4.958H.957C.347 6.173 0 7.548 0 9s.348 2.827.957 4.042l3.007-2.332z" />
+            <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z" />
+          </svg>
+          Continue with Google
+        </button>
+      </form>
+    </div>
+
+    <div class="auth-hero">
+      <div class="auth-hero-content">
+        <h2>AI-Powered<br />Community<br />Response</h2>
+        <p>Digitize field reports with OCR, analyze needs with Gemini Pro, and match volunteers in real-time.</p>
+        <div class="auth-stats">
+          <div class="auth-stat"><span class="stat-n">OCR</span><span class="stat-l">Document AI</span></div>
+          <div class="auth-stat"><span class="stat-n">Gemini</span><span class="stat-l">AI Analysis</span></div>
+          <div class="auth-stat"><span class="stat-n">Maps</span><span class="stat-l">Geo-matching</span></div>
+        </div>
+        <div class="auth-orbs">
+          <div class="orb orb-1"></div>
+          <div class="orb orb-2"></div>
+          <div class="orb orb-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       MAIN APP SHELL (shown when logged in)
+  ═══════════════════════════════════════════════ -->
+  <div id="app-shell" class="app-shell hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon-sm">
+          <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+            <path d="M18 3L33 30H3L18 3Z" fill="url(#gs1)" opacity="0.9" />
+            <defs>
+              <linearGradient id="gs1" x1="3" y1="3" x2="33" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f59e0b" />
+                <stop offset="1" stop-color="#ef4444" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="sidebar-brand-text">SevaSetu</span>
+        <button class="sidebar-collapse-btn" onclick="toggleSidebar()" title="Collapse sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <!-- Dynamic nav based on role — populated by JS -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip" id="user-chip">
+          <div class="user-avatar" id="user-avatar">?</div>
+          <div class="user-info">
+            <span class="user-name" id="user-name">Loading...</span>
+            <span class="user-role" id="user-role-label">—</span>
+          </div>
+        </div>
+        <button class="btn-logout" onclick="handleLogout()" title="Sign out">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="main-content">
+      <!-- Real-time indicator bar -->
+      <div class="rt-bar" id="rt-bar">
+        <span class="rt-dot"></span>
+        <span id="rt-label">Live — Auto-refreshes every 30s</span>
+        <span class="rt-time" id="rt-time"></span>
+      </div>
+
+      <!-- Pages injected dynamically by JS -->
+      <div id="page-dashboard" class="page active"></div>
+      <div id="page-upload" class="page"></div>
+      <div id="page-reports" class="page"></div>
+      <div id="page-volunteers" class="page"></div>
+      <div id="page-my-profile" class="page"></div>
+      <div id="page-matching" class="page"></div>
+    </main>
+  </div>
+
+  <!-- MODAL OVERLAY -->
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()" id="modal-box">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast hidden">
+    <span id="toast-icon"></span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import {
+      getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
+      signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged, updateProfile
+    }
+      from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCCmqKq2ndz50RJ7MwF7il-ivwXm7wQl5Q",
+      authDomain: "sevasetu-494706.firebaseapp.com",
+      projectId: "sevasetu-494706",
+      storageBucket: "sevasetu-494706.firebasestorage.app",
+      messagingSenderId: "620891518376",
+      appId: "1:620891518376:web:5c4529325a7c87be03199d",
+      measurementId: "G-20CM74VBSD"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    window._auth = auth;
+    window._signIn = (e, p) => signInWithEmailAndPassword(auth, e, p);
+    window._signUp = (e, p) => createUserWithEmailAndPassword(auth, e, p);
+    window._googleLogin = () => signInWithPopup(auth, provider);
+    window._signOut = () => signOut(auth);
+    window._updateProfile = (u, d) => updateProfile(u, d);
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        window._currentUser = user;
+        showApp(user);
+      } else {
+        window._currentUser = null;
+        showAuth();
+      }
+    });
+  </script>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

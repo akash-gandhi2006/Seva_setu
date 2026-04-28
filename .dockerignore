@@ -1,0 +1,48 @@
+# ==============================================================================
+# .dockerignore — SevaSetu
+#
+# Files listed here are EXCLUDED from the Docker build context.
+# This keeps the image small and — critically — keeps secrets out of the image.
+# ==============================================================================
+
+# ---- Secrets & credentials (NEVER bake into image) ----
+.env
+*.json
+# Note: requirements.txt is a .txt so it IS included.
+
+# ---- Python virtual environment ----
+venv/
+.venv/
+env/
+ENV/
+
+# ---- Python bytecode cache ----
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# ---- Git ----
+.git/
+.gitignore
+
+# ---- IDE / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# ---- Tests ----
+tests/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ---- Docker itself ----
+Dockerfile
+.dockerignore

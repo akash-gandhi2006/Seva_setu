@@ -1,0 +1,64 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: sevasetu-api
+  annotations:
+    run.googleapis.com/ingress: all
+spec:
+  template:
+    metadata:
+      annotations:
+        # Scale to zero when idle (cost-saving)
+        autoscaling.knative.dev/minScale: "0"
+        # Max instances — raise for production traffic
+        autoscaling.knative.dev/maxScale: "10"
+        # CPU only allocated during request processing (cost-saving)
+        run.googleapis.com/cpu-throttling: "true"
+    spec:
+      # Use the dedicated service account (not the default compute SA)
+      serviceAccountName: sevasetu-backend@sevasetu-494706.iam.gserviceaccount.com
+      # Cloud Run request timeout
+      timeoutSeconds: 60
+      containers:
+        - image: gcr.io/sevasetu-494706/sevasetu-api:latest
+          ports:
+            - containerPort: 8080
+          resources:
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          env:
+            # --- Application ---
+            - name: APP_NAME
+              value: "SevaSetu NGO Platform"
+            - name: APP_VERSION
+              value: "1.0.0"
+            - name: DEBUG
+              value: "false"
+            # --- GCP Project ---
+            - name: GCP_PROJECT_ID
+              value: "sevasetu-494706"
+            - name: GCP_LOCATION
+              value: "us-central1"
+            # --- Document AI ---
+            - name: DOCUMENT_AI_PROCESSOR_ID
+              value: "e9c538051cb2cf92"
+            - name: DOCUMENT_AI_PROCESSOR_VERSION
+              value: "rc"
+            # --- Vertex AI ---
+            - name: VERTEX_AI_MODEL
+              value: "gemini-1.5-pro-002"
+            # --- Matching ---
+            - name: MATCH_RADIUS_MILES
+              value: "10.0"
+            # --- Secrets from Secret Manager ---
+            - name: GOOGLE_MAPS_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: GOOGLE_MAPS_API_KEY
+                  key: latest
+            - name: FIREBASE_CREDENTIALS_JSON
+              valueFrom:
+                secretKeyRef:
+                  name: FIREBASE_CREDENTIALS_JSON
+                  key: latest

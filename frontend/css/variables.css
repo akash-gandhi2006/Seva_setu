@@ -1,0 +1,64 @@
+:root {
+  /* Brand Colors */
+  --color-primary: #f59e0b;
+  --color-primary-dark: #d97706;
+  --color-primary-light: #fbbf24;
+  --color-secondary: #0ea5e9;
+  --color-secondary-dark: #0284c7;
+  --color-danger: #ef4444;
+  --color-danger-dark: #dc2626;
+  --color-success: #10b981;
+  --color-success-dark: #059669;
+  --color-warning: #f59e0b;
+  --color-purple: #8b5cf6;
+  --color-teal: #14b8a6;
+
+  /* Backgrounds */
+  --bg-dark: #0d1117;
+  --bg-card: #161b22;
+  --bg-card-hover: #1c2230;
+  --bg-sidebar: #010409;
+  --bg-input: #0d1117;
+  --bg-overlay: rgba(0, 0, 0, 0.75);
+  --bg-glass: rgba(22, 27, 34, 0.85);
+
+  /* Text */
+  --text-main: #c9d1d9;
+  --text-muted: #8b949e;
+  --text-heading: #f0f6fc;
+  --text-inverse: #0d1117;
+  --text-accent: #f59e0b;
+
+  /* Borders */
+  --border-color: #30363d;
+  --border-color-hover: #484f58;
+  --border-radius: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-xl: 16px;
+  --border-radius-full: 9999px;
+
+  /* Layout */
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 68px;
+  --header-height: 64px;
+  --rt-bar-height: 36px;
+
+  /* Transitions */
+  --transition-fast: 0.18s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px rgba(245, 158, 11, 0.2);
+  --shadow-glow-danger: 0 0 20px rgba(239, 68, 68, 0.2);
+
+  /* Urgency colors */
+  --urgency-1: #10b981;
+  --urgency-2: #3b82f6;
+  --urgency-3: #f59e0b;
+  --urgency-4: #f97316;
+  --urgency-5: #ef4444;
+}

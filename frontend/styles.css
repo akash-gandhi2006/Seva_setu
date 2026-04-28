@@ -1,0 +1,11 @@
+/* 
+  SevaSetu — Main Design System Entry Point 
+  FAANG SDE 3 / UI/UX Design System 
+*/
+
+@import url('css/variables.css');
+@import url('css/base.css');
+@import url('css/auth.css');
+@import url('css/layout.css');
+@import url('css/components.css');
+@import url('css/pages.css');

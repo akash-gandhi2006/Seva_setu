@@ -1,0 +1,37 @@
+# ==============================================================================
+# SevaSetu - NGO Platform Backend
+# requirements.txt
+# ==============================================================================
+
+# --- Core Framework ---
+fastapi==0.111.0
+uvicorn[standard]==0.29.0      # ASGI server with WebSocket support
+python-multipart==0.0.9        # Required for FastAPI file uploads (UploadFile)
+
+# --- Data Validation & Settings ---
+pydantic==2.7.1
+pydantic-settings==2.2.1       # For loading .env configs into Pydantic BaseSettings
+
+# --- Google Cloud: Firestore (Database) ---
+google-cloud-firestore==2.16.0
+
+# --- Google Cloud: Document AI (OCR) ---
+google-cloud-documentai==2.27.0
+
+# --- Google Cloud: Vertex AI / Gemini Pro (AI Analysis) ---
+# vertexai is bundled inside google-cloud-aiplatform — no separate install needed.
+google-cloud-aiplatform==1.53.0
+
+# --- Firebase Admin SDK (Authentication token verification) ---
+firebase-admin==6.5.0
+
+# --- Google Maps Platform ---
+googlemaps==4.10.0              # Geocoding API + Distance Matrix API
+
+# --- HTTP Client (for async external calls where SDK is unavailable) ---
+httpx==0.27.0
+
+# --- Utilities ---
+python-dotenv==1.0.1            # Load .env files locally (not used in production)
+Pillow==10.3.0                  # Image validation/pre-processing before Document AI
+google-cloud-secret-manager==2.20.0  # For production secret management
